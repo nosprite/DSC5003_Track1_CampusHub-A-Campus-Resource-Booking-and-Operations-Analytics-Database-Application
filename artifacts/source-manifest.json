@@ -1,0 +1,397 @@
+{
+  "project": "CampusHub",
+  "files": [
+    {
+      "path": ".env.example",
+      "sha256": "9b0b8005723b048732d799bdfbf6a981d1c60173ad419a3455bc69ddf63d6fd5"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "46fa473438652b6e8f751cafb5744ad0afead8190d708f55e5a427d11a2e745a"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "b15414292110eb53b0fc9d641d6524bbf9f200f56f182a95c27915fdfb822f44"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "36e3e4b136b195b09d3076803679668297d556360784e137ee275cbc0eaf0b18"
+    },
+    {
+      "path": "README.md",
+      "sha256": "396d2f872bd894cb1b177608040be5a6f13a411def922cec272f3179e1f8de32"
+    },
+    {
+      "path": "artifacts/bug-review/backend-tests.log",
+      "sha256": "4728b871a4871ae926b1397c50b4af4ff17d03e3fdf593872ba899a4738abff1"
+    },
+    {
+      "path": "artifacts/bug-review/browser-counters.json",
+      "sha256": "03451ef08707e620ebc7ff6c39053c2528e2c5782c22b8736c9a58ae7a73cc49"
+    },
+    {
+      "path": "artifacts/bug-review/browser-verification.json",
+      "sha256": "ad2b71671c2a5fe4276530a52f4e2ea65a66cd9779823df26b681bacaeb2c761"
+    },
+    {
+      "path": "artifacts/bug-review/compose-restart-final.log",
+      "sha256": "e04a493055da14e1c7cce54722d079090cc53c0f7d82f56460083dab83b27609"
+    },
+    {
+      "path": "artifacts/bug-review/compose-status.json",
+      "sha256": "72e7bf5f348fe1af40b1eb2965c4115ac9a8ebbc75e41b94e2149187ebd88a9d"
+    },
+    {
+      "path": "artifacts/bug-review/deployed-check.json",
+      "sha256": "51d5d353f0b781d9725463a81dfebf3dac1b72be2736eb1c9f25b6578a097b17"
+    },
+    {
+      "path": "artifacts/bug-review/deployed-check.log",
+      "sha256": "51d5d353f0b781d9725463a81dfebf3dac1b72be2736eb1c9f25b6578a097b17"
+    },
+    {
+      "path": "artifacts/bug-review/docker-build-final.log",
+      "sha256": "7d06c01d9b9caeb009d84c9122e45472ba800da268d55e8a8b3d054b6d5d9a57"
+    },
+    {
+      "path": "artifacts/bug-review/frontend-check.log",
+      "sha256": "46ae40194a80d4e24b3db103ea958b101da1e272a3b906d902f165c26098f983"
+    },
+    {
+      "path": "artifacts/bug-review/frontend-tests.log",
+      "sha256": "1cfe3f7c712b85b1659063243e2d887977f0398f40455b9d3f067c1eccdabaff"
+    },
+    {
+      "path": "artifacts/bug-review/ruff.log",
+      "sha256": "c0a8976836e2854946243a3870cd752228f5ac6bfb04c84d7b88b0b99862060f"
+    },
+    {
+      "path": "artifacts/bug-review/smoke-web.json",
+      "sha256": "e7d55fdff87d1f724d110efbca9878367e6b3c8d3a68042701c61fcd8f3be502"
+    },
+    {
+      "path": "artifacts/bug-review/smoke-web.log",
+      "sha256": "e7d55fdff87d1f724d110efbca9878367e6b3c8d3a68042701c61fcd8f3be502"
+    },
+    {
+      "path": "artifacts/compose-startup-final.log",
+      "sha256": "ceff10ffe2d16a6aef1d541f3181d1f10ca6ad6d3ad68156f9707a2aae880f20"
+    },
+    {
+      "path": "artifacts/compose-status.json",
+      "sha256": "72e7bf5f348fe1af40b1eb2965c4115ac9a8ebbc75e41b94e2149187ebd88a9d"
+    },
+    {
+      "path": "artifacts/coverage.json",
+      "sha256": "4e12203791bd1999cfa56edb5300f4dbc1c14ca3113b5894f206b7cf6a5fb92f"
+    },
+    {
+      "path": "artifacts/coverage.xml",
+      "sha256": "ff62531923a8f87583442c9250386d0686e64b6ef4533b539eb23ac170b4788b"
+    },
+    {
+      "path": "artifacts/docker-build-release-retry.log",
+      "sha256": "e5964a628e489b1780bd74a6d0d09d33687b222b606cc3662eb83a46d62aea39"
+    },
+    {
+      "path": "artifacts/docker-frontend-release.log",
+      "sha256": "9f28e397c1553eca592e1599f2ac775d2bea2077ba1f9d52dec0ffdd42e0cb78"
+    },
+    {
+      "path": "artifacts/frontend-test.log",
+      "sha256": "1cfe3f7c712b85b1659063243e2d887977f0398f40455b9d3f067c1eccdabaff"
+    },
+    {
+      "path": "artifacts/performance.json",
+      "sha256": "d690a75eb4ff989e1a2b8e0864543e97629b5fa4f4aa35873fe8fd880cf3e17e"
+    },
+    {
+      "path": "artifacts/pytest.log",
+      "sha256": "4728b871a4871ae926b1397c50b4af4ff17d03e3fdf593872ba899a4738abff1"
+    },
+    {
+      "path": "artifacts/pytest.xml",
+      "sha256": "612960b4543cc9b5117b19eafeb2f98be710c2efa146dff840993bc9247da7ec"
+    },
+    {
+      "path": "artifacts/query-plans.json",
+      "sha256": "b032da4d126f27f4cb5dfd0a56a9a09b793a58ede00590fd50f3d5d75324aa43"
+    },
+    {
+      "path": "artifacts/ruff.log",
+      "sha256": "c0a8976836e2854946243a3870cd752228f5ac6bfb04c84d7b88b0b99862060f"
+    },
+    {
+      "path": "artifacts/smoke-web.json",
+      "sha256": "e7d55fdff87d1f724d110efbca9878367e6b3c8d3a68042701c61fcd8f3be502"
+    },
+    {
+      "path": "artifacts/smoke.json",
+      "sha256": "52dfcdac62e25e440c3bb2073f28d5592782990500f2b887eade287a7ffc7733"
+    },
+    {
+      "path": "artifacts/vitest.xml",
+      "sha256": "4ba50687473670358d262f9880ba174be8e109fd8551c633c146a6cc75c1fb85"
+    },
+    {
+      "path": "backend/.dockerignore",
+      "sha256": "84f77c20d1c4e2fb54a1fe89434412c95d0b36945130aaa7580cb1988e8db004"
+    },
+    {
+      "path": "backend/Dockerfile",
+      "sha256": "8a0a54d1fe3fdea41c5419de99c216daed7aa30d986a31b7d9572d04ea9121ca"
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "sha256": "7209761e5f7a5b7653a16a8daadcb587329ae1e2cf33d67510a3713aed1d09fe"
+    },
+    {
+      "path": "backend/app/agent.py",
+      "sha256": "496bfad428e21dbae75b48d0297d618aecc92ba84138fea9712fb351a25fcf92"
+    },
+    {
+      "path": "backend/app/agent_routes.py",
+      "sha256": "cec61be3a8c204c67a64572c6dfa3e6337948db7c2752c546271677e7b2878a7"
+    },
+    {
+      "path": "backend/app/auth.py",
+      "sha256": "102771c35d649eeb3b545cbe175dabeac3e44f949357f86674d38ee67451e07f"
+    },
+    {
+      "path": "backend/app/cache.py",
+      "sha256": "2c877360a4d5553fe3e254aec303ae16c7ad53b892c10fefa329dee3614762d7"
+    },
+    {
+      "path": "backend/app/config.py",
+      "sha256": "3e97c32bc0b26982c83c53cd4f1d817b8270303c78ce729b31f63c12a910793b"
+    },
+    {
+      "path": "backend/app/db.py",
+      "sha256": "c9b00aa7f9040ae7ca69659e6658147779e36cd0fc77aa1c9ef7ce138cc18266"
+    },
+    {
+      "path": "backend/app/main.py",
+      "sha256": "6d6d67941322f117d40aa4565b221c72e0283a50a5d8adf8e593bb2a38705367"
+    },
+    {
+      "path": "backend/app/migrate.py",
+      "sha256": "5f7230a746c8ed29a93fc5c79c3e2bdb45c8418657a718c9bd2482e6034d833d"
+    },
+    {
+      "path": "backend/app/models.py",
+      "sha256": "d0307bee63ad134f5e6427aca5081af306cfa72e96a4921d12de99875678affd"
+    },
+    {
+      "path": "backend/app/schemas.py",
+      "sha256": "1274dee9b4654b277eec92ead36f6d32f3e4260bc911ff0649f6a583198b9be1"
+    },
+    {
+      "path": "backend/app/seed.py",
+      "sha256": "a06866c658e488d7b45d46bbb81ceaded44516c5b73a61a40f442141d6865325"
+    },
+    {
+      "path": "backend/app/services.py",
+      "sha256": "aa54022ba70eb30c8a9e93739847eebccb54121a8ed3643a597028f327adc96d"
+    },
+    {
+      "path": "backend/app/tasks.py",
+      "sha256": "971235158b33236242fca2d784d438461c0bc9ec5fa3e816529a008ef710c60a"
+    },
+    {
+      "path": "backend/migrations/001_initial.sql",
+      "sha256": "72fed1dc4629c7cd48c082bb3bc461434ab5eca75ec14ea233bbb2ff6f051a07"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "sha256": "d11da98e5cd1e232d71ed8c5e6b858c4f1b94f2e30e34929701e57f22699a0ec"
+    },
+    {
+      "path": "backend/requirements-test.lock",
+      "sha256": "ea596ef60e631e83ab1981093f6746a729873a82abf507a1dd892e602efb540c"
+    },
+    {
+      "path": "backend/requirements.lock",
+      "sha256": "b38b8fceba82a329bb5b1af83da012e2c0b4f85b16078a362a62a01c77785257"
+    },
+    {
+      "path": "backend/tests/conftest.py",
+      "sha256": "733e77bf993be26e5b457568b844e979bee36c3521c449c46e3083e63bd77518"
+    },
+    {
+      "path": "backend/tests/test_agent.py",
+      "sha256": "09118762fb26dc3893e8d7c4f03a88d0b63c9304b90ae437999ddd753a7bec90"
+    },
+    {
+      "path": "backend/tests/test_agent_results.py",
+      "sha256": "ce4604e6adc8e66b7902250ec93a3a6d5e511d32bb0dfc8dfbf191b4d11e41df"
+    },
+    {
+      "path": "backend/tests/test_analytics_updates.py",
+      "sha256": "2bb11b3d81c2f992bdf4b04c81a9a21c71107b9f3b5a803a6455fa51bca29843"
+    },
+    {
+      "path": "backend/tests/test_business.py",
+      "sha256": "98856bb7e347594796f31978781b8aa711724cd6411379715bea2e0f7d7885ac"
+    },
+    {
+      "path": "backend/tests/test_daily_snapshot.py",
+      "sha256": "b5018094d7e8dc4975eae2cea1033cd190f88f8fe6fafe8a94a9e28313873231"
+    },
+    {
+      "path": "backend/tests/test_jobs_and_resilience.py",
+      "sha256": "e7cbe149d1092fc85866af68cf076d36c8945b105f9c0d699cb482e73d4a5100"
+    },
+    {
+      "path": "backend/tests/test_seed.py",
+      "sha256": "4356485c408ecbe80ec1e9eb60054a24890f13d066c1560edc7a7780de26e9fc"
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "e8d3c627b999b10020db193f795b9492b1c1640b22b1fd5263cfe75b65aea718"
+    },
+    {
+      "path": "docs/agent-design.md",
+      "sha256": "0a399093870d8c5222f82fbd8fa5428e3b7042fe993e70cdcc8d97a9e1a290f6"
+    },
+    {
+      "path": "docs/api.md",
+      "sha256": "bdb92d82122cb88e23c67e2c88d616f68b7867cfbbd30bd39bd749625f20ba7c"
+    },
+    {
+      "path": "docs/bug-fix-report.md",
+      "sha256": "24f1298ada59e8a3b8d29f0cf728ad4ad33ca6c2913a3502b3e90d25e94f368c"
+    },
+    {
+      "path": "docs/database-design.md",
+      "sha256": "7648d8e575a6381316b8b882d98ddf213beeff95c3cc33f1d988bb432b407b13"
+    },
+    {
+      "path": "docs/deployment.md",
+      "sha256": "c20f1e79d4b83798e4c1f4030ce731ac76dafdeab8f4d938da046895d8865eeb"
+    },
+    {
+      "path": "docs/openapi.json",
+      "sha256": "8b4cd23016d8a67b2641640924870f403f6d4f0882cae3e119c69979431df0ec"
+    },
+    {
+      "path": "docs/performance-report.md",
+      "sha256": "241d4aa26be73d781114a2ca42861110639909e9b844fc03bedc121ad058694d"
+    },
+    {
+      "path": "docs/query-plan-report.md",
+      "sha256": "8b0ce70e1bad3d7f2f1047a6924a811c82e700b6df6b827d780fec483d6f93d8"
+    },
+    {
+      "path": "docs/requirements.md",
+      "sha256": "feef25a3f973a8bed94cb65411f0b80d8e89ff985083b6a371d09a88bf34ffd7"
+    },
+    {
+      "path": "docs/test-report.md",
+      "sha256": "b399bf162f9b5eec92435ba5d9109715c898b53f304d0726bcad2c31203bf3c0"
+    },
+    {
+      "path": "frontend/.dockerignore",
+      "sha256": "dac000784ee05c57369c16183b2d4ff08d97229b7527a4608d76baf406e407d2"
+    },
+    {
+      "path": "frontend/Dockerfile",
+      "sha256": "581366a8e8311df8be387a0345c73bce17234d0450b7896f75a16b8ff780bac8"
+    },
+    {
+      "path": "frontend/index.html",
+      "sha256": "8a979225c2f0823e1b63346132d382b5d1e4db72c6782ccff08ead543219c3cf"
+    },
+    {
+      "path": "frontend/nginx.conf",
+      "sha256": "5c3417f3b1f44e5eac88d7a55032d2701c10e39f254ebb25de21d708c1aba8b9"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sha256": "4852448e67f3995f693a5ba2d14ddd1fe24ec08c991a4a6b2469b08eb2634ad7"
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "d827fc190be6460fe847694cc075ad1dafc8d54be627b48fd19aee6a17b08aaf"
+    },
+    {
+      "path": "frontend/src/Agent.test.tsx",
+      "sha256": "decdfddc9f1a1528e8f3e9cf6cdaeed7bd75ef8277cc9c33149db1d042b2447b"
+    },
+    {
+      "path": "frontend/src/AgentResults.tsx",
+      "sha256": "71cb856cbadaf9c82b036c1406f39e9fbf7e13309ed206cc05c87a0cf8962b91"
+    },
+    {
+      "path": "frontend/src/Analytics.test.tsx",
+      "sha256": "fb6191e6751f7de3a64ad19e556b476fa96d81f37b7c5743b62d43eb030cedd9"
+    },
+    {
+      "path": "frontend/src/App.test.tsx",
+      "sha256": "f8027fb6da3b687171d90861d38eaede0d54eebaf7bac1c3b160c1affe942f93"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "sha256": "c4e901841cb9242ea0cefe3a0c4a62b288315002d039d6faf3e89f394da84be2"
+    },
+    {
+      "path": "frontend/src/BookingModal.test.tsx",
+      "sha256": "85cbab9ccb3d2eef348af838b7ea16083774e3d24f31ce590d714c819f6465ce"
+    },
+    {
+      "path": "frontend/src/Chart.tsx",
+      "sha256": "98a7fbb25c25facb8f1e6acddaee99d4d4f2236ed0a0f6eb87775e6a6f777335"
+    },
+    {
+      "path": "frontend/src/api.ts",
+      "sha256": "70251bbc389e0f43e079be71848ba9db7dcbd1fc2cf6fe3276826b6626423578"
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "sha256": "b8c1e566187ea5d53bf9b4c2f4cd8fc8193b4958afa219e57d39b76153f4fb20"
+    },
+    {
+      "path": "frontend/src/styles.css",
+      "sha256": "7b1aedd180d597fd1cea49d8665406a2c546e91aa261706a3605bd5aaa92941a"
+    },
+    {
+      "path": "frontend/src/test-setup.ts",
+      "sha256": "9b328c4843431fa76d8de00008fc159e95f99a840211085ff3b8f25e53d14409"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "sha256": "d86d6fbbbb13a5e09d9940ade8d73ef9a74c4d8e0117f3751d3f20c6ca38e72b"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "sha256": "df5633352556feb599374bb67c774529bf3445bb6ad433f854d137c7ca5de47c"
+    },
+    {
+      "path": "scripts/benchmark.py",
+      "sha256": "6294e64fa2790a833303f0e5d981ae2c1e919cf5ba5de89784519dc75c953d2a"
+    },
+    {
+      "path": "scripts/explain.py",
+      "sha256": "3864234e5d7a6b6440e845af8d3269eadb564de5e4d5f62f45c35b90aa9f6ecf"
+    },
+    {
+      "path": "scripts/export_openapi.py",
+      "sha256": "efb21fa41a6276df8200ae101cd8b6224007123fe3c552bf570748aec261315a"
+    },
+    {
+      "path": "scripts/smoke_test.py",
+      "sha256": "9dabd575b22e7666a163457f85f28d7499b84b1dffea59b46cdfdba452bf5cef"
+    },
+    {
+      "path": "scripts/verify_bug_fixes.py",
+      "sha256": "38dbd7b7314ff792588c1641371d0ca80115ce64c022835363bb7361c4d60428"
+    }
+  ],
+  "excluded": [
+    ".env",
+    ".venv",
+    "node_modules",
+    "cache",
+    "local database volumes",
+    "temporary build files"
+  ]
+}

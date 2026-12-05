@@ -1,0 +1,122 @@
+name: campushub
+
+x-backend: &backend
+  image: campushub-backend:local
+  build:
+    context: ./backend
+  environment: &backend-env
+    DATABASE_URL: postgresql+psycopg://campushub:${POSTGRES_PASSWORD:-campushub-local}@postgres:5432/campushub
+    REDIS_URL: redis://redis:6379/0
+    JWT_SECRET: ${JWT_SECRET:?Create .env from .env.example and set JWT_SECRET}
+    JWT_TTL_MINUTES: ${JWT_TTL_MINUTES:-120}
+    CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://localhost:5173}
+    CACHE_TTL: ${CACHE_TTL:-60}
+    APP_ENV: ${APP_ENV:-production}
+    AGENT_MODE: ${AGENT_MODE:-demo}
+    OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+  restart: unless-stopped
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+    migrate:
+      condition: service_completed_successfully
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: campushub
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-campushub-local}
+      POSTGRES_DB: campushub
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U campushub -d campushub]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: [redis-server, --appendonly, "yes", --maxmemory, 256mb, --maxmemory-policy, volatile-lru]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    image: campushub-backend:local
+    build:
+      context: ./backend
+    environment:
+      <<: *backend-env
+    command: [python, -m, app.migrate]
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  seed:
+    <<: *backend
+    profiles: [demo]
+    command: [python, -m, app.seed]
+    restart: "no"
+
+  api:
+    <<: *backend
+    command: [uvicorn, app.main:app, --host, 0.0.0.0, --port, "8000", --workers, "2"]
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  worker:
+    <<: *backend
+    command: [celery, -A, app.tasks.celery_app, worker, --loglevel=INFO, --concurrency=2]
+    healthcheck:
+      test: [CMD-SHELL, "celery -A app.tasks.celery_app inspect ping --timeout=5 | grep -q pong"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
+  beat:
+    <<: *backend
+    command: [celery, -A, app.tasks.celery_app, beat, --loglevel=INFO, --schedule=/tmp/celerybeat-schedule]
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, wget, -q, --spider, http://127.0.0.1/]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:

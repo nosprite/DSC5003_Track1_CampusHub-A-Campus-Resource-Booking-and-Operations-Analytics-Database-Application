@@ -1,0 +1,9 @@
+# Test additions to the production lock.
+-r requirements.lock
+coverage==7.17.3
+iniconfig==2.3.1
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.5

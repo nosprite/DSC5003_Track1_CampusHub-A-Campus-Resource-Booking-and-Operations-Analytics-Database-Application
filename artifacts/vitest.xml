@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="23" failures="0" errors="0" time="2.004043792">
+    <testsuite name="src/Agent.test.tsx" timestamp="2026-11-18T03:15:43.826Z" hostname="JackHudeMacBook-Air.local" tests="6" failures="0" errors="0" skipped="0" time="0.627391292">
+        <testcase classname="src/Agent.test.tsx" name="Agent 搜索选择与预约 &gt; 搜索结果直接显示资源，选择后先确认可编辑时段，再经Agent提交跨日预约" time="0.234108625">
+        </testcase>
+        <testcase classname="src/Agent.test.tsx" name="Agent 搜索选择与预约 &gt; 冲突时保留弹窗与时段，候补仍通过Agent提交且使用独立幂等编号" time="0.159137083">
+        </testcase>
+        <testcase classname="src/Agent.test.tsx" name="Agent 搜索选择与预约 &gt; Agent冲突后的同时间重试及修改时间都使用新请求编号" time="0.124532667">
+        </testcase>
+        <testcase classname="src/Agent.test.tsx" name="Agent 搜索选择与预约 &gt; 维护中的历史搜索结果不可预约" time="0.03905">
+        </testcase>
+        <testcase classname="src/Agent.test.tsx" name="Agent 预约详情与持续快捷操作 &gt; 无需展开JSON即可看到每条预约的地点、完整日期时间及状态，聊天后保留快捷按钮" time="0.030609792">
+        </testcase>
+        <testcase classname="src/Agent.test.tsx" name="Agent 预约详情与持续快捷操作 &gt; 查询无结果与失败后仍能使用快捷按钮继续操作" time="0.03883575">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/Analytics.test.tsx" timestamp="2026-11-18T03:15:43.827Z" hostname="JackHudeMacBook-Air.local" tests="4" failures="0" errors="0" skipped="0" time="0.4625595">
+        <testcase classname="src/Analytics.test.tsx" name="运营分析持续更新 &gt; 手动与props刷新保留当前数据，切换范围失败后呈现错误并可重试" time="0.274457458">
+        </testcase>
+        <testcase classname="src/Analytics.test.tsx" name="运营分析持续更新 &gt; 每15秒及返回前台时自动校验，后台暂停请求，卸载后停止监听" time="0.040245291">
+        </testcase>
+        <testcase classname="src/Analytics.test.tsx" name="跨用户预约统计变更消息 &gt; admin 收到 analytics_changed 时按权限处理刷新" time="0.10015575">
+        </testcase>
+        <testcase classname="src/Analytics.test.tsx" name="跨用户预约统计变更消息 &gt; student 收到 analytics_changed 时按权限处理刷新" time="0.046533958">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/App.test.tsx" timestamp="2026-11-18T03:15:43.828Z" hostname="JackHudeMacBook-Air.local" tests="9" failures="0" errors="0" skipped="0" time="0.582655875">
+        <testcase classname="src/App.test.tsx" name="认证交互 &gt; 用真实请求契约登录后保存会话，并把用户交给应用" time="0.147809584">
+        </testcase>
+        <testcase classname="src/App.test.tsx" name="认证交互 &gt; 登录失败呈现服务端错误，保留输入以便重试" time="0.051312083">
+        </testcase>
+        <testcase classname="src/App.test.tsx" name="认证交互 &gt; 注册请求包含姓名，界面不会允许自行指定管理员身份" time="0.03369625">
+        </testcase>
+        <testcase classname="src/App.test.tsx" name="业务时间与接口错误 &gt; 时间段必须完整、面向未来并保持正时长；有效时间转换为UTC" time="0.001570125">
+        </testcase>
+        <testcase classname="src/App.test.tsx" name="业务时间与接口错误 &gt; 预约冲突保留409状态，供界面进入候补流程" time="0.000413625">
+        </testcase>
+        <testcase classname="src/App.test.tsx" name="业务时间与接口错误 &gt; 网络断开返回可操作的重试信息" time="0.000434083">
+        </testcase>
+        <testcase classname="src/App.test.tsx" name="对话框可访问性 &gt; 按Escape关闭，并将焦点返回之前的位置" time="0.006979375">
+        </testcase>
+        <testcase classname="src/App.test.tsx" name="预约冲突候补流转 &gt; 浏览全部资源不发送空类型，预约冲突后可加入同时间段候补" time="0.204354916">
+        </testcase>
+        <testcase classname="src/App.test.tsx" name="智能助手 StrictMode 生命周期 &gt; 挂载、更新消息和离开页面时不把滚动方法结果当作effect清理函数" time="0.134948375">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/BookingModal.test.tsx" timestamp="2026-11-18T03:15:43.828Z" hostname="JackHudeMacBook-Air.local" tests="4" failures="0" errors="0" skipped="0" time="0.331437125">
+        <testcase classname="src/BookingModal.test.tsx" name="共享预约弹窗幂等重试 &gt; 明确的业务拒绝后重新生成编号，同一时间也能发起新尝试" time="0.178184542">
+        </testcase>
+        <testcase classname="src/BookingModal.test.tsx" name="共享预约弹窗幂等重试 &gt; 传输失败重试保留编号以核对既有请求，修改时间则生成新编号" time="0.074251542">
+        </testcase>
+        <testcase classname="src/BookingModal.test.tsx" name="共享预约弹窗幂等重试 &gt; booking请求期间锁定时间与所有关闭入口，完成后恢复交互" time="0.0407595">
+        </testcase>
+        <testcase classname="src/BookingModal.test.tsx" name="共享预约弹窗幂等重试 &gt; availability请求期间锁定时间与所有关闭入口，完成后恢复交互" time="0.037262125">
+        </testcase>
+    </testsuite>
+</testsuites>

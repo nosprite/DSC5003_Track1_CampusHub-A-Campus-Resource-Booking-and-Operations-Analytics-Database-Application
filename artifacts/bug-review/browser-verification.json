@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-18",
+  "base_url": "http://127.0.0.1:58080",
+  "final_asset": "index-Cw1NFPpl.js",
+  "checks": {
+    "study_room_search_cards": true,
+    "equipment_search_cards": true,
+    "selection_opens_booking_dialog": true,
+    "booking_location_full_dates_and_status_visible": true,
+    "shortcuts_persist_after_chat": true,
+    "admin_auto_updates_after_student_booking": true,
+    "admin_auto_updates_after_cancellation": true
+  },
+  "observed_admin_counters": {
+    "before": {
+      "total": 8369,
+      "confirmed": 7259,
+      "cancelled": 1110,
+      "hours": 10898
+    },
+    "booked": {
+      "total": 8370,
+      "confirmed": 7260,
+      "cancelled": 1110,
+      "hours": 10899
+    },
+    "cancelled": {
+      "total": 8370,
+      "confirmed": 7259,
+      "cancelled": 1111,
+      "hours": 10898
+    }
+  },
+  "console_errors": [],
+  "booking_submit_validation": "HTTP Agent integration and component regression; browser selected resource and opened dialog",
+  "fixture_cleanup": "booking cancelled and resource archived",
+  "passed": true
+}

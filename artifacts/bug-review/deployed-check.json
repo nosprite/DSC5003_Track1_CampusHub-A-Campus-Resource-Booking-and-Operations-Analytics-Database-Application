@@ -1,0 +1,54 @@
+{
+  "executed_at": "2026-11-18T03:19:10.732588+00:00",
+  "base_url": "http://127.0.0.1:58080",
+  "passed": true,
+  "summary": {
+    "before": {
+      "total_bookings": 8366,
+      "confirmed_bookings": 7259,
+      "cancelled_bookings": 1107,
+      "cancellation_rate": 0.13232130050203203,
+      "booked_hours": 10898.0,
+      "active_resources": 47,
+      "total_users": 152,
+      "utilization_rate": 0.1638
+    },
+    "booked": {
+      "total_bookings": 8367,
+      "confirmed_bookings": 7260,
+      "cancelled_bookings": 1107,
+      "cancellation_rate": 0.13230548583721763,
+      "booked_hours": 10899.0,
+      "active_resources": 47,
+      "total_users": 152,
+      "utilization_rate": 0.1638
+    },
+    "cancelled": {
+      "total_bookings": 8367,
+      "confirmed_bookings": 7259,
+      "cancelled_bookings": 1108,
+      "cancellation_rate": 0.13242500298792878,
+      "booked_hours": 10898.0,
+      "active_resources": 47,
+      "total_users": 152,
+      "utilization_rate": 0.1638
+    }
+  },
+  "admin_events": [
+    {
+      "type": "analytics_changed"
+    },
+    {
+      "type": "analytics_changed"
+    }
+  ],
+  "agent_search": {
+    "action": "search",
+    "resource_id": 55
+  },
+  "agent_booking_details": "已查询到 1 条预约记录，以下时间均为北京时间（Asia/Shanghai）：\n预约 #8367 · 回归设备ba4fef35（资源 #55） · BUG验收实验室 3F · 2026-11-20 23:30 至 2026-11-21 00:30 · 已确认",
+  "booking_interval": {
+    "start": "2026-11-20T23:30:00+08:00",
+    "end": "2026-11-21T00:30:00+08:00"
+  }
+}

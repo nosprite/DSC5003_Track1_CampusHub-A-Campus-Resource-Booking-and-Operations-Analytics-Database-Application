@@ -1,0 +1,34 @@
+{
+  "resource_id": 57,
+  "booking_id": 8370,
+  "before": {
+    "total_bookings": 8369,
+    "confirmed_bookings": 7259,
+    "cancelled_bookings": 1110,
+    "cancellation_rate": 0.13263233361214005,
+    "booked_hours": 10898.0,
+    "active_resources": 46,
+    "total_users": 152,
+    "utilization_rate": 0.1674
+  },
+  "booked": {
+    "total_bookings": 8370,
+    "confirmed_bookings": 7260,
+    "cancelled_bookings": 1110,
+    "cancellation_rate": 0.13261648745519714,
+    "booked_hours": 10899.0,
+    "active_resources": 47,
+    "total_users": 152,
+    "utilization_rate": 0.1638
+  },
+  "cancelled": {
+    "total_bookings": 8370,
+    "confirmed_bookings": 7259,
+    "cancelled_bookings": 1111,
+    "cancellation_rate": 0.13273596176821983,
+    "booked_hours": 10898.0,
+    "active_resources": 46,
+    "total_users": 152,
+    "utilization_rate": 0.1674
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "started_at": "2026-11-14T03:05:03.186279+00:00",
+  "base_url": "http://127.0.0.1:58000",
+  "concurrency": 20,
+  "environment": "live HTTP API, PostgreSQL and Redis",
+  "limitations": [
+    "使用合成数据和本机硬件，结果不代表生产容量保证。",
+    "缓存指标为全局计数差值，其他并发流量可能影响结果。",
+    "冷缓存样本通过资源更新使缓存失效，仅计时随后的GET请求。",
+    "并发预约延迟包括HTTP连接建立成本。"
+  ],
+  "health": {
+    "status": "ok",
+    "database": true,
+    "redis": true
+  },
+  "reservation_conflict": {
+    "requests": 20,
+    "mean_ms": 167.685,
+    "p50_ms": 146.091,
+    "p95_ms": 296.031,
+    "max_ms": 338.349,
+    "throughput_rps": 58.702,
+    "statuses": {
+      "409": 19,
+      "201": 1
+    },
+    "confirmed_count": 1,
+    "passed": true,
+    "expected": "exactly one success, every competitor returns 409"
+  },
+  "resources_query": {
+    "cold": {
+      "requests": 10,
+      "mean_ms": 9.553,
+      "p50_ms": 7.09,
+      "p95_ms": 18.194,
+      "max_ms": 20.712,
+      "throughput_rps": null,
+      "cache": {
+        "hits": 0,
+        "misses": 10,
+        "hit_rate": 0.0
+      }
+    },
+    "warm": {
+      "requests": 100,
+      "mean_ms": 3.639,
+      "p50_ms": 3.438,
+      "p95_ms": 5.105,
+      "max_ms": 7.102,
+      "throughput_rps": 274.722,
+      "cache": {
+        "hits": 100,
+        "misses": 0,
+        "hit_rate": 1.0
+      }
+    },
+    "mean_speedup": 2.625,
+    "cache_effect_verified": true
+  },
+  "passed": true,
+  "cleanup": [
+    {
+      "operation": "cancel_fixture_booking",
+      "status": 200
+    },
+    {
+      "operation": "archive_fixture_resource",
+      "status": 200
+    }
+  ],
+  "finished_at": "2026-11-14T03:05:04.257183+00:00"
+}

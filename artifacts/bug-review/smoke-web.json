@@ -1,0 +1,29 @@
+{
+  "base_url": "http://127.0.0.1:58080",
+  "executed_at": "2026-11-18T03:23:56.360905+00:00",
+  "checks": [
+    "WebSocket 收到已持久化的预约确认通知",
+    "预约→冲突409→候补→取消→候补晋升",
+    "已晋升预约可按正常版本规则改期和取消",
+    "Agent LangGraph 搜索及真实运营统计",
+    "四类任务经真实 Redis broker 投递至 Celery worker 并返回结果"
+  ],
+  "jobs": {
+    "dispatch_notifications": {
+      "delivered": 5
+    },
+    "send_reminders": {
+      "reminders": 0
+    },
+    "expire_bookings": {
+      "completed": 0,
+      "expired_waitlist": 0
+    },
+    "compute_daily_stats": {
+      "rows_updated": 2720,
+      "through": "2026-11-18",
+      "days": 90
+    }
+  },
+  "passed": true
+}

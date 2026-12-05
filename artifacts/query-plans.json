@@ -1,0 +1,690 @@
+{
+  "executed_at": "2026-11-14T03:09:11.210058+00:00",
+  "plans": {
+    "resource_type_page": {
+      "sql": "SELECT id,name,kind,location,capacity FROM resources WHERE status='active' AND kind='study_room' ORDER BY id LIMIT 20",
+      "plan": {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 3.06,
+          "Total Cost": 3.1,
+          "Plan Rows": 15,
+          "Plan Width": 56,
+          "Actual Startup Time": 0.011,
+          "Actual Total Time": 0.012,
+          "Actual Rows": 15,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 2,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 3.06,
+              "Total Cost": 3.1,
+              "Plan Rows": 15,
+              "Plan Width": 56,
+              "Actual Startup Time": 0.01,
+              "Actual Total Time": 0.011,
+              "Actual Rows": 15,
+              "Actual Loops": 1,
+              "Sort Key": [
+                "id"
+              ],
+              "Sort Method": "quicksort",
+              "Sort Space Used": 26,
+              "Sort Space Type": "Memory",
+              "Shared Hit Blocks": 2,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "resources",
+                  "Alias": "resources",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 2.77,
+                  "Plan Rows": 15,
+                  "Plan Width": 56,
+                  "Actual Startup Time": 0.002,
+                  "Actual Total Time": 0.006,
+                  "Actual Rows": 15,
+                  "Actual Loops": 1,
+                  "Filter": "(((status)::text = 'active'::text) AND ((kind)::text = 'study_room'::text))",
+                  "Rows Removed by Filter": 36,
+                  "Shared Hit Blocks": 2,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 33,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.063,
+        "Triggers": [],
+        "Execution Time": 0.019
+      },
+      "nodes": [
+        "Limit",
+        "Sort",
+        "Seq Scan"
+      ]
+    },
+    "resource_keyword": {
+      "sql": "SELECT id,name FROM resources WHERE status='active' AND (name || ' ' || location || ' ' || description) ILIKE :term LIMIT 20",
+      "plan": {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.0,
+          "Total Cost": 3.28,
+          "Plan Rows": 7,
+          "Plan Width": 23,
+          "Actual Startup Time": 0.003,
+          "Actual Total Time": 0.03,
+          "Actual Rows": 15,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 2,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "resources",
+              "Alias": "resources",
+              "Startup Cost": 0.0,
+              "Total Cost": 3.28,
+              "Plan Rows": 7,
+              "Plan Width": 23,
+              "Actual Startup Time": 0.003,
+              "Actual Total Time": 0.029,
+              "Actual Rows": 15,
+              "Actual Loops": 1,
+              "Filter": "(((status)::text = 'active'::text) AND ((((((name)::text || ' '::text) || (location)::text) || ' '::text) || description) ~~* '%图书%'::text))",
+              "Rows Removed by Filter": 36,
+              "Shared Hit Blocks": 2,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 14,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.22,
+        "Triggers": [],
+        "Execution Time": 0.033
+      },
+      "nodes": [
+        "Limit",
+        "Seq Scan"
+      ]
+    },
+    "user_booking_history": {
+      "sql": "SELECT id,resource_id,start_at,end_at,status FROM bookings WHERE user_id=:uid ORDER BY start_at DESC LIMIT 20",
+      "plan": {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.29,
+          "Total Cost": 65.95,
+          "Plan Rows": 20,
+          "Plan Width": 34,
+          "Actual Startup Time": 0.012,
+          "Actual Total Time": 0.024,
+          "Actual Rows": 20,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 22,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Backward",
+              "Index Name": "ix_booking_user_time",
+              "Relation Name": "bookings",
+              "Alias": "bookings",
+              "Startup Cost": 0.29,
+              "Total Cost": 197.29,
+              "Plan Rows": 60,
+              "Plan Width": 34,
+              "Actual Startup Time": 0.012,
+              "Actual Total Time": 0.022,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Index Cond": "(user_id = '2'::smallint)",
+              "Rows Removed by Index Recheck": 0,
+              "Shared Hit Blocks": 22,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 26,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.048,
+        "Triggers": [],
+        "Execution Time": 0.03
+      },
+      "nodes": [
+        "Limit",
+        "Index Scan [ix_booking_user_time]"
+      ]
+    },
+    "resource_active_overlap": {
+      "sql": "SELECT id,start_at,end_at FROM bookings WHERE resource_id=:rid AND status='confirmed' AND tstzrange(start_at,end_at,'[)') && tstzrange(CAST(:begin AS timestamptz),CAST(:end AS timestamptz),'[)')",
+      "plan": {
+        "Plan": {
+          "Node Type": "Index Scan",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "ex_booking_overlap",
+          "Relation Name": "bookings",
+          "Alias": "bookings",
+          "Startup Cost": 0.12,
+          "Total Cost": 8.14,
+          "Plan Rows": 1,
+          "Plan Width": 20,
+          "Actual Startup Time": 0.131,
+          "Actual Total Time": 0.132,
+          "Actual Rows": 2,
+          "Actual Loops": 1,
+          "Index Cond": "(tstzrange(start_at, end_at, '[)'::text) && '[\"2026-11-14 03:09:11.210058+00\",\"2026-11-17 03:09:11.210058+00\")'::tstzrange)",
+          "Rows Removed by Index Recheck": 0,
+          "Filter": "(resource_id = '1'::smallint)",
+          "Rows Removed by Filter": 16,
+          "Shared Hit Blocks": 29,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning": {
+          "Shared Hit Blocks": 10,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.051,
+        "Triggers": [],
+        "Execution Time": 0.139
+      },
+      "nodes": [
+        "Index Scan [ex_booking_overlap]"
+      ]
+    },
+    "daily_aggregate": {
+      "sql": "SELECT date(start_at AT TIME ZONE 'UTC') AS day, count(*) FILTER (WHERE status<>'cancelled') AS bookings FROM bookings WHERE start_at>=:begin GROUP BY day ORDER BY day",
+      "plan": {
+        "Plan": {
+          "Node Type": "Sort",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 305.49,
+          "Total Cost": 306.41,
+          "Plan Rows": 367,
+          "Plan Width": 12,
+          "Actual Startup Time": 1.131,
+          "Actual Total Time": 1.132,
+          "Actual Rows": 34,
+          "Actual Loops": 1,
+          "Sort Key": [
+            "(date((start_at AT TIME ZONE 'UTC'::text)))"
+          ],
+          "Sort Method": "quicksort",
+          "Sort Space Used": 26,
+          "Sort Space Type": "Memory",
+          "Shared Hit Blocks": 123,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Aggregate",
+              "Strategy": "Hashed",
+              "Partial Mode": "Simple",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 284.35,
+              "Total Cost": 289.85,
+              "Plan Rows": 367,
+              "Plan Width": 12,
+              "Actual Startup Time": 1.115,
+              "Actual Total Time": 1.119,
+              "Actual Rows": 34,
+              "Actual Loops": 1,
+              "Group Key": [
+                "date((start_at AT TIME ZONE 'UTC'::text))"
+              ],
+              "Planned Partitions": 0,
+              "HashAgg Batches": 1,
+              "Peak Memory Usage": 37,
+              "Disk Usage": 0,
+              "Shared Hit Blocks": 120,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "bookings",
+                  "Alias": "bookings",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 248.46,
+                  "Plan Rows": 4786,
+                  "Plan Width": 14,
+                  "Actual Startup Time": 0.017,
+                  "Actual Total Time": 0.707,
+                  "Actual Rows": 4777,
+                  "Actual Loops": 1,
+                  "Filter": "(start_at >= '2026-10-15 03:09:11.210058+00'::timestamp with time zone)",
+                  "Rows Removed by Filter": 3585,
+                  "Shared Hit Blocks": 120,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 16,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.04,
+        "Triggers": [],
+        "Execution Time": 1.154
+      },
+      "nodes": [
+        "Sort",
+        "Aggregate",
+        "Seq Scan"
+      ]
+    },
+    "notification_outbox": {
+      "sql": "SELECT id,user_id,message FROM notifications WHERE delivered_at IS NULL ORDER BY id LIMIT 100",
+      "plan": {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 1.24,
+          "Total Cost": 1.26,
+          "Plan Rows": 8,
+          "Plan Width": 51,
+          "Actual Startup Time": 0.007,
+          "Actual Total Time": 0.008,
+          "Actual Rows": 8,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 1,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 1.24,
+              "Total Cost": 1.26,
+              "Plan Rows": 8,
+              "Plan Width": 51,
+              "Actual Startup Time": 0.007,
+              "Actual Total Time": 0.007,
+              "Actual Rows": 8,
+              "Actual Loops": 1,
+              "Sort Key": [
+                "id"
+              ],
+              "Sort Method": "quicksort",
+              "Sort Space Used": 25,
+              "Sort Space Type": "Memory",
+              "Shared Hit Blocks": 1,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "notifications",
+                  "Alias": "notifications",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 1.12,
+                  "Plan Rows": 8,
+                  "Plan Width": 51,
+                  "Actual Startup Time": 0.003,
+                  "Actual Total Time": 0.003,
+                  "Actual Rows": 8,
+                  "Actual Loops": 1,
+                  "Filter": "(delivered_at IS NULL)",
+                  "Rows Removed by Filter": 4,
+                  "Shared Hit Blocks": 1,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 3,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.027,
+        "Triggers": [],
+        "Execution Time": 0.012
+      },
+      "nodes": [
+        "Limit",
+        "Sort",
+        "Seq Scan"
+      ]
+    }
+  },
+  "note": "Actual PostgreSQL planner; no enable_seqscan override; timings are one local sample.",
+  "postgresql": "PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "row_counts": {
+    "users": 151,
+    "resources": 51,
+    "bookings": 8362,
+    "waitlist": 1,
+    "notifications": 12
+  },
+  "indexes": [
+    {
+      "tablename": "audit_logs",
+      "indexname": "audit_logs_pkey",
+      "indexdef": "CREATE UNIQUE INDEX audit_logs_pkey ON public.audit_logs USING btree (id)"
+    },
+    {
+      "tablename": "audit_logs",
+      "indexname": "audit_logs_request_id_key",
+      "indexdef": "CREATE UNIQUE INDEX audit_logs_request_id_key ON public.audit_logs USING btree (request_id)"
+    },
+    {
+      "tablename": "audit_logs",
+      "indexname": "ix_audit_user_created",
+      "indexdef": "CREATE INDEX ix_audit_user_created ON public.audit_logs USING btree (user_id, created_at)"
+    },
+    {
+      "tablename": "bookings",
+      "indexname": "bookings_pkey",
+      "indexdef": "CREATE UNIQUE INDEX bookings_pkey ON public.bookings USING btree (id)"
+    },
+    {
+      "tablename": "bookings",
+      "indexname": "ex_booking_overlap",
+      "indexdef": "CREATE INDEX ex_booking_overlap ON public.bookings USING gist (resource_id, tstzrange(start_at, end_at, '[)'::text)) WHERE ((status)::text = 'confirmed'::text)"
+    },
+    {
+      "tablename": "bookings",
+      "indexname": "ix_booking_resource_time",
+      "indexdef": "CREATE INDEX ix_booking_resource_time ON public.bookings USING btree (resource_id, start_at)"
+    },
+    {
+      "tablename": "bookings",
+      "indexname": "ix_booking_status_end",
+      "indexdef": "CREATE INDEX ix_booking_status_end ON public.bookings USING btree (status, end_at)"
+    },
+    {
+      "tablename": "bookings",
+      "indexname": "ix_booking_user_time",
+      "indexdef": "CREATE INDEX ix_booking_user_time ON public.bookings USING btree (user_id, start_at)"
+    },
+    {
+      "tablename": "bookings",
+      "indexname": "uq_booking_idempotency",
+      "indexdef": "CREATE UNIQUE INDEX uq_booking_idempotency ON public.bookings USING btree (user_id, idempotency_key)"
+    },
+    {
+      "tablename": "daily_stats",
+      "indexname": "daily_stats_pkey",
+      "indexdef": "CREATE UNIQUE INDEX daily_stats_pkey ON public.daily_stats USING btree (id)"
+    },
+    {
+      "tablename": "daily_stats",
+      "indexname": "ix_daily_day",
+      "indexdef": "CREATE INDEX ix_daily_day ON public.daily_stats USING btree (day)"
+    },
+    {
+      "tablename": "daily_stats",
+      "indexname": "uq_daily_resource_day",
+      "indexdef": "CREATE UNIQUE INDEX uq_daily_resource_day ON public.daily_stats USING btree (resource_id, day)"
+    },
+    {
+      "tablename": "notifications",
+      "indexname": "ix_notification_pending",
+      "indexdef": "CREATE INDEX ix_notification_pending ON public.notifications USING btree (delivered_at, id)"
+    },
+    {
+      "tablename": "notifications",
+      "indexname": "ix_notification_user_created",
+      "indexdef": "CREATE INDEX ix_notification_user_created ON public.notifications USING btree (user_id, created_at)"
+    },
+    {
+      "tablename": "notifications",
+      "indexname": "notifications_event_key_key",
+      "indexdef": "CREATE UNIQUE INDEX notifications_event_key_key ON public.notifications USING btree (event_key)"
+    },
+    {
+      "tablename": "notifications",
+      "indexname": "notifications_pkey",
+      "indexdef": "CREATE UNIQUE INDEX notifications_pkey ON public.notifications USING btree (id)"
+    },
+    {
+      "tablename": "resources",
+      "indexname": "ix_resource_search",
+      "indexdef": "CREATE INDEX ix_resource_search ON public.resources USING btree (status, kind, id)"
+    },
+    {
+      "tablename": "resources",
+      "indexname": "ix_resource_text_trgm",
+      "indexdef": "CREATE INDEX ix_resource_text_trgm ON public.resources USING gin (((((((name)::text || ' '::text) || (location)::text) || ' '::text) || description)) gin_trgm_ops)"
+    },
+    {
+      "tablename": "resources",
+      "indexname": "resources_pkey",
+      "indexdef": "CREATE UNIQUE INDEX resources_pkey ON public.resources USING btree (id)"
+    },
+    {
+      "tablename": "schema_migrations",
+      "indexname": "schema_migrations_pkey",
+      "indexdef": "CREATE UNIQUE INDEX schema_migrations_pkey ON public.schema_migrations USING btree (version)"
+    },
+    {
+      "tablename": "users",
+      "indexname": "users_email_key",
+      "indexdef": "CREATE UNIQUE INDEX users_email_key ON public.users USING btree (email)"
+    },
+    {
+      "tablename": "users",
+      "indexname": "users_pkey",
+      "indexdef": "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)"
+    },
+    {
+      "tablename": "waitlist",
+      "indexname": "ix_waitlist_fifo",
+      "indexdef": "CREATE INDEX ix_waitlist_fifo ON public.waitlist USING btree (resource_id, status, created_at, id)"
+    },
+    {
+      "tablename": "waitlist",
+      "indexname": "uq_waitlist_active",
+      "indexdef": "CREATE UNIQUE INDEX uq_waitlist_active ON public.waitlist USING btree (user_id, resource_id, start_at, end_at) WHERE ((status)::text = 'waiting'::text)"
+    },
+    {
+      "tablename": "waitlist",
+      "indexname": "waitlist_pkey",
+      "indexdef": "CREATE UNIQUE INDEX waitlist_pkey ON public.waitlist USING btree (id)"
+    }
+  ]
+}
